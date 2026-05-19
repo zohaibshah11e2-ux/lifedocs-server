@@ -9,6 +9,7 @@ import documentsRouter from './routes/documents';
 import notesRouter from './routes/notes';
 import tasksRouter from './routes/tasks';
 import dashboardRouter from './routes/dashboard';
+import adminRouter from './routes/admin';
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.use('/documents', apiLimiter, documentsRouter);
 app.use('/notes', apiLimiter, notesRouter);
 app.use('/tasks', apiLimiter, tasksRouter);
 app.use('/dashboard', apiLimiter, dashboardRouter);
+app.use('/admin', apiLimiter, adminRouter);
 
 // Multer file-validation errors → 400 with a clear code
 app.use((err: any, _req: express.Request, res: express.Response, next: express.NextFunction) => {
